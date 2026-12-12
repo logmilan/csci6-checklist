@@ -1,4 +1,5 @@
 # Class Checklist
+### CSCI6 final project: Hazel Hayashi and Milan Shim-Huang
 
 A lightweight, local-first checklist web app for tracking assignments across
 four classes. **No build step, no dependencies** — just three files.
