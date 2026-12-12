@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class Checklist</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✅</text></svg>" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="today-work">
+      <div class="today-row">
+        <span class="today-label">Today's Work</span>
+        <div class="progress-track" role="progressbar" aria-label="Today's work progress">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <span class="today-percent" id="todayPercent">0%</span>
+      </div>
+      <div class="today-caption" id="todayCaption">Nothing due today</div>
+    </div>
+    <button class="completed-btn" id="completedBtn" type="button">
+      ✓ Completed Assignments <span class="badge" id="completedCount"></span>
+    </button>
+  </header>
+
+  <main class="class-board" id="classBoard"></main>
+
+  <!-- ============ Add Assignment modal ============ -->
+  <div class="modal-overlay" id="assignModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="assignModalTitle">
+      <h2 id="assignModalTitle">Add Assignment</h2>
+      <label class="field">Title
+        <input type="text" id="assignTitle" placeholder="e.g. History essay" />
+      </label>
+      <label class="field">Due date
+        <input type="date" id="assignDue" />
+      </label>
+      <div class="field">
+        <span class="field-label">Checkpoints</span>
+        <div id="assignCheckpointRows"></div>
+        <button type="button" class="link-btn" id="addCheckpointRowBtn">+ Add checkpoint</button>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="ghost-btn" id="assignCancel">Cancel</button>
+        <button type="button" class="primary-btn" id="assignSave">Add Assignment</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ Assignment detail modal ============ -->
+  <div class="modal-overlay" id="detailModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle">
+      <h2 id="detailModalTitle">Assignment Details</h2>
+      <p class="detail-class" id="detailClass"></p>
+      <label class="field">Title
+        <input type="text" id="detailTitle" />
+      </label>
+      <label class="field">Due date
+        <input type="date" id="detailDue" />
+      </label>
+      <div class="field">
+        <span class="field-label">Checkpoints</span>
+        <div id="detailCheckpointRows"></div>
+        <button type="button" class="link-btn" id="detailAddCheckpointBtn">+ Add checkpoint</button>
+      </div>
+      <label class="field">Notes
+        <textarea id="detailNotes" rows="5" placeholder="Write notes about this assignment…"></textarea>
+      </label>
+      <div class="modal-actions">
+        <button type="button" class="danger-btn" id="detailDelete">Delete</button>
+        <span class="spacer"></span>
+        <button type="button" class="ghost-btn" id="detailCancel">Cancel</button>
+        <button type="button" class="primary-btn" id="detailSave">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ Completed assignments modal ============ -->
+  <div class="modal-overlay" id="completedModal" hidden>
+    <div class="modal wide" role="dialog" aria-modal="true" aria-labelledby="completedModalTitle">
+      <h2 id="completedModalTitle">Completed Assignments</h2>
+      <div id="completedList"></div>
+      <div class="modal-actions">
+        <span class="spacer"></span>
+        <button type="button" class="ghost-btn" id="completedClose">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
