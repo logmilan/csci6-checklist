@@ -55,3 +55,7 @@ python3 -m http.server 8000
   the progress bar recalculates).
 - Items can be removed permanently via the ✕ on hover (active list) or the
   "Remove from list" button in Completed Assignments.
+
+## AI use
+
+- This app was created using the qwen3 small AI model, accessed through NRP. All CSCI6 students (Fall 2026 semester course taught by Professor David Bachman) were granted access to NRP AI models for the purpose of this final project.
